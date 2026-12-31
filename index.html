@@ -4,10 +4,9 @@
 <meta charset="utf-8">
 <title>Chris Geier</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Chris Geier, software engineer at Microsoft in Seattle. Work, projects and a photo archive of hikes, climbs and ski tours.">
+<meta name="description" content="Chris Geier, software engineer at Microsoft in Seattle. Work, projects and a link to the hike archive.">
 <meta property="og:title" content="Chris Geier">
-<meta property="og:description" content="Software engineer. Also an archive of hikes, climbs and ski tours.">
-<meta property="og:image" content="https://cpg.fyi/photo-5.jpg">
+<meta property="og:description" content="Software engineer at Microsoft, Seattle.">
 <meta name="theme-color" content="#1c2052">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c2052'/%3E%3Cpath d='M3 26 15 8l4 5 3-2 8 15z' fill='%23f4f1fb'/%3E%3Ccircle cx='24' cy='8' r='3' fill='%23ff7a33'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,25 +82,16 @@ h2{font-size:clamp(32px,4vw,50px);line-height:1.05;font-weight:800;letter-spacin
 .sub{margin-top:clamp(40px,5vw,68px)}
 
 /* hikes */
-.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:32px;align-items:center}
+.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,90px);align-items:center}
 .wa{display:block;text-decoration:none}
 .wa svg{display:block;width:100%;height:auto;overflow:visible}
 .wa .out{stroke-dasharray:1;animation:draw 3s ease-out backwards}@keyframes draw{from{stroke-dashoffset:1}}
 .wa .cl{animation:cl 9s ease-in-out infinite alternate}@keyframes cl{to{transform:translateX(46px)}}
 .wa .tr{transform-box:fill-box;transform-origin:bottom;animation:sway 4s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
 .wa:hover .peak{transform:translateY(-6px)}.peak{transition:transform .4s}
-.log{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(14px,2.4vw,34px);margin-top:clamp(32px,5vw,60px)}
-#rope{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.log a{position:relative;display:block;text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.log li:nth-child(even){margin-top:44px}
-.log a:hover{transform:translateY(-8px) rotate(-1deg)}
-.log img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:6px;background:var(--moss)}
-.log b{display:block;margin-top:10px;font-size:20px;line-height:1.2}
-.log span{color:var(--mist);font-size:16px}
-.more{margin-top:48px}
 footer{background:#081e1e;color:var(--mist);padding-block:26px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-@media(max-width:820px){.about,.intro{grid-template-columns:minmax(0,1fr)}.stick{position:static}.log{grid-template-columns:repeat(2,minmax(0,1fr))}.wa{max-width:340px}}
+@media(max-width:820px){.about,.intro{grid-template-columns:minmax(0,1fr)}.stick{position:static}.wa{max-width:340px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -173,7 +163,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <section role="tabpanel" id="hikes" aria-labelledby="t-hikes" class="pad" hidden><div class="wrap">
   <div class="intro">
-    <div><h2>The hike archive</h2><p class="lede">Rock, snow and ski days from 2026, newest first. Each photo opens the original post.</p></div>
+    <div><h2>The hike archive</h2><p class="lede">Hiking, climbing and skiing around Washington. The photos and videos live on Instagram.</p><p class="links"><a class="btn" style="background:var(--rope);color:#241003" href="https://www.instagram.com/chrisg_hike_archive/">See the archive on Instagram</a></p></div>
     <a class="wa" href="https://www.instagram.com/chrisg_hike_archive/" aria-label="Open the hike archive on Instagram">
       <svg viewBox="0 0 400 260" aria-hidden="true">
         <defs><clipPath id="wac"><path id="wap" d="M22 52L70 66L104 74L112 96L104 122L116 134L126 112L122 88L130 66L124 42L128 28L384 28L384 214L262 214L232 206L204 216L172 222L150 214L138 196L112 184L92 188L62 186L40 178L42 150L34 118L26 86Z"/></clipPath></defs>
@@ -188,8 +178,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       </svg>
     </a>
   </div>
-  <ol class="log" id="log"></ol>
-  <p class="more"><a class="btn" style="background:var(--rope);color:#241003" href="https://www.instagram.com/chrisg_hike_archive/">See the full archive on Instagram</a></p>
 </div></section>
 </main>
 <footer class="pad"><div class="wrap"><span>Chris Geier</span><a href="https://www.linkedin.com/in/chris-geier/">Get in touch on LinkedIn</a></div></footer>
@@ -207,22 +195,6 @@ const projects=[
  ['BinaryRelation','An interactive tool for teaching binary relations in discrete math.','JavaScript','BinaryRelation'],
  ['Transparently','A lightweight Chrome extension for content transparency on YouTube.','JavaScript','Transparently']];
 $('#projects').innerHTML=projects.map(([n,d,l,r])=>`<li><a href="https://github.com/cpgeier/${r}"><h3>${n}</h3><small>${l}</small><p>${d}</p></a></li>`).join('');
-const hikes=[
- ['Nov 21','The Tiki Bar','reel/DgDbKgnPWYQ','Wooden sign reading The Tiki Bar bolted to a granite boulder above a forest'],
- ['Oct 31','Skis on','reel/DfNZhWxPdJ9','Looking down at ski tips on fresh snow'],
- ['Oct 25','Dark tower','reel/De7LRdNBhHr','A steep dark rock peak above a talus slope'],
- ['Sep 5 and 6','Dry side','reel/Dc-m88CPime','Basalt cliffs above golden grass and sagebrush'],
- ['Aug 30','Pink sky glacier','reel/DctpCsbO4Mv','Glacier under a pink and orange sky with layered ridges'],
- ['Aug 21','Crack and rope','reel/DcUgVbSvKB-','An orange rope running up a granite crack'],
- ['Aug 7','Above the lake','p/DbzOF-ZCSIe','Climber in a white helmet on a rock face high above a lake'],
- ['Jun 4','Into the cloud','reel/DZObb4Qp7SG','Hiker with a large pack crossing snow toward a cloudy volcano'],
- ['May 24','Long way across','reel/DY0L_2_y6dI','A lone figure crossing a wide snowfield below rocky peaks'],
- ['May 3','White ridge','p/DYDyGqvCSLv','A sharp snow-covered ridge under a dark blue sky'],
- ['Apr 25','Blank canvas','p/DYDxxnwiSdm','An untouched snow slope dropping toward dark peaks'],
- ['Mar 28','Cloud cap','p/DYDxe3ZCbwp','Snowy volcano with a cloud cap framed by evergreens']];
-$('#log').innerHTML='<svg id="rope" aria-hidden="true" role="presentation"><path fill="none" stroke="#b34a12" stroke-width="9" stroke-linecap="round"/><path fill="none" stroke="#ff7a33" stroke-width="6" stroke-linecap="round"/></svg>'+
- hikes.map(([d,t,u,a],i)=>`<li><a href="https://www.instagram.com/chrisg_hike_archive/${u}/"><img src="photo-${i+1}.jpg" alt="${a}" loading="lazy" width="360" height="480"><b>${t}</b><span>${d}</span></a></li>`).join('');
-
 /* scene */
 const ridge=(y,amp,n)=>{let p=`M-120 900V${y}`;for(let i=0;i<=n;i++){const x=-120+1840*i/n;p+=`L${x|0} ${(y-amp*rnd()-amp*.6*Math.sin(i*.9))|0}`}return p+'L1720 900Z'};
 const r1=ridge(700,46,26),r2=ridge(785,30,34);
@@ -250,19 +222,10 @@ else{
  seen.observe(c);requestAnimationFrame(fall);
 }
 
-/* rope: threads through the photos and pays out as you scroll */
-const log=$('#log'),rp=[...document.querySelectorAll('#rope path')];let len=0;
-const pay=()=>{if(!len)return;const b=log.getBoundingClientRect(),k=still?1:Math.min(1,Math.max(.12,(innerHeight*.85-b.top)/b.height));for(const p of rp)p.style.strokeDashoffset=len*(1-k)};
-const tie=()=>{if($('#hikes').hidden)return;const items=[...log.querySelectorAll('li')],cols=getComputedStyle(log).gridTemplateColumns.split(' ').length;
- const P=[];for(let i=0;i<items.length;i+=cols){const row=items.slice(i,i+cols);if((i/cols)%2)row.reverse();for(const e of row)P.push([e.offsetLeft+e.offsetWidth/2,e.offsetTop+e.offsetWidth*.66])}
- let d=`M${P[0][0]-60} -30Q${P[0][0]-90} ${P[0][1]/2} ${P[0]}`;for(let i=1;i<P.length;i++){const [a,b]=P[i-1],[e,f]=P[i],same=Math.abs(e-a)>5;d+=same?`C${a+(e-a)*.4} ${b+90} ${a+(e-a)*.6} ${f-90} ${e} ${f}`:`C${a+(i%(2*cols)<cols?-1:1)*70} ${b+(f-b)*.35} ${e+(i%(2*cols)<cols?-1:1)*70} ${b+(f-b)*.65} ${e} ${f}`}
- for(const p of rp)p.setAttribute('d',d);len=rp[0].getTotalLength();for(const p of rp)p.style.strokeDasharray=len;pay()};
-const logWatch=new ResizeObserver(tie);logWatch.observe(log);addEventListener('scroll',pay,{passive:true});
-
 /* tabs */
 const tabs=[...document.querySelectorAll('[role=tab]')];
 const show=(id,push)=>{for(const b of tabs){const on=b.getAttribute('aria-controls')==id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#'+b.getAttribute('aria-controls')).hidden=!on}
- document.body.classList.toggle('hikes',id=='hikes');if(push)history.replaceState(null,'',id=='hikes'?'#hikes':location.pathname);tie()};
+ document.body.classList.toggle('hikes',id=='hikes');if(push)history.replaceState(null,'',id=='hikes'?'#hikes':location.pathname)};
 for(const b of tabs){b.onclick=()=>show(b.getAttribute('aria-controls'),true);
  b.onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){const o=tabs[1-tabs.indexOf(b)];o.focus();o.click()}}}
 const route=()=>show(location.hash=='#hikes'?'hikes':'about');addEventListener('hashchange',route);route();
